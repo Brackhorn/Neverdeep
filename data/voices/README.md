@@ -5,6 +5,7 @@ Text and casting only; no sound is kept here. The sound is made with Hearth Voic
 | File | What it is |
 | --- | --- |
 | `lines.json` | 1,604 lines anybody of the right sort can say: greetings for all 34 trades, the watch, shops, weather, festivals, fear, gossip for each of the 18 regions, how people take a monster, and seven kinds of enemy |
+| `standing.json` | 141 lines for what people think of her where she is: watched, known, welcome, trusted, honored and beloved, by temper, some for the watch and traders, and what they say about something she's lately done (`did-monsters`, `did-helped`, `did-lost`, `did-watch`, `did-guild`) |
 | `known.json` | the 52 people worth meeting: six new lines each, the ones already in their region's file (`says`), and the voice each one has |
 | `voices.json` | 65 voices for townsfolk (4 of them children's) and 22 with an effect, for enemies and one man in armor |
 
