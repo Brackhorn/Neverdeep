@@ -12,7 +12,7 @@ For adults (18+). Built in Hearth Engine (its Rust parts).
 ## Where things are
 
 - `src/main.rs`: the game. For now it opens the character creator to make your hero.
-- The engine: [Hearth Engine](https://github.com/Hearth-Organization/hearth-engine) (`hearth-rust/`). The character
+- The engine: [Hearth Engine](https://github.com/Brackhorn/hearth-engine) (`hearth-rust/`). The character
   creator lives there (`hearth-game` and `hearth-charmaker`) because other Hearth apps use it too: Hearth Forge makes
   characters, outfits, weapons, items and monsters for this game with it.
 - The plan and design notes: the owner's workspace (`anime-game/notes/design`).
