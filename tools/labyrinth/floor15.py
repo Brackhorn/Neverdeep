@@ -25,7 +25,7 @@ F.d["about"] = __doc__.split("\n\n", 1)[1].strip().replace("\n", " ").replace(" 
 for k in ("burrows", "pools", "glows", "crystals", "rocks", "spires", "mist", "arches", "pillars", "braziers", "stairs",
           "bridges", "ropes", "ladders", "roots", "falls", "torches", "lava", "door_stones", "mushrooms", "stalls", "garlands"):
     F.d.setdefault(k, [])
-F.d["ambient"] = [0.2, 0.15, 0.12]
+F.d["ambient"] = [0.13, 0.10, 0.10]
 F.d["bounce"] = 0.95
 F.d["haze"] = [0.45, 0.3, 0.2, 0.0011]
 F.d["rock_tint"] = [0.5, 0.42, 0.4]             # dark glassy sand and stone
@@ -243,13 +243,47 @@ HZ = FL - 44
 # ---- the Vault of the Sun (under the well, north): the Neverdeep's last hall, its last guardian and its last door
 G.district("the Vault of the Sun", "a vaulted hall 620 ft long under the desert, floored with sand, its far wall a door as tall as a house", "gold, from the thing asleep in it", "the Last Door", (110, 730, HZ, 80, "the Vault of the Sun"), ("reptiles", "elementals"))
 VS = (110, 715)
-G.vaulted(VS[0], VS[1], HZ, 96, 190, 40, "the Vault of the Sun", along="y", bay=19, lamps=GOLD, every=1)
-for k in range(16):   # sand drifted against the columns, and gold things showing in it
-    e = (-1) ** k; y = VS[1] - 80 + k * 10.5; s = 3 + (k * 3) % 4; G.put("rocks", [VS[0] + e * (27 + (k * 7) % 9), y, HZ - s * 0.62, s, 0.1])
-    if k % 2: G.put("crystals", {"at": [VS[0] + e * 30, y, HZ + 0.6], "count": 4, "size": 0.6, "color": GOLD})
+G.vaulted(VS[0], VS[1], HZ, 96, 190, 40, "the Vault of the Sun", along="y", bay=19, lamps=None)
+# it isn't kept any more: the sand has come in, a few fires still burn by the door, and the only other light is its own
+F.d["sand"] = [0.92, 0.84, 0.74]
+F.d.setdefault("sanded", []).append([VS[0] - 48, VS[1] - 95, VS[0] + 48, VS[1] + 62, HZ, 6.5])
+V = random.Random(1510)
+NEST = (VS[0], VS[1] + 30)      # where it sleeps, half under
+def heap(x, y, r, up): G.put("rocks", [x, y, HZ + up - r, r, 0.04])      # a drift: the top of a great ball
+for k in range(46):
+    x, y = VS[0] + V.uniform(-45, 45), VS[1] + V.uniform(-90, 58); d = math.hypot(x - NEST[0], y - NEST[1])
+    if d > 24 and not (abs(x - VS[0]) < 9 and y < VS[1] - 40): up = V.uniform(0.5, 1.5) + (1.6 if abs(x - VS[0]) > 34 else 0); heap(x, y, V.uniform(9, 20), up)
+for k in range(13):      # the sand it threw up when it lay down
+    a = k / 13 * 6.283 + 0.2; r = 27 + V.uniform(-2, 3)
+    if not 1.15 < a < 1.95: heap(NEST[0] + math.cos(a) * r, NEST[1] + math.sin(a) * r, V.uniform(8, 12), V.uniform(1.6, 3.0))
+# it has been angry in here: columns down, their drums in the sand
+side = 96 / 2 - 96 * 0.24
+for q in F.d["pillars"]:
+    x, y, z = q["at"]
+    if abs(abs(x - VS[0]) - side) < 1 and abs(y - VS[1]) < 95 and z < HZ + 3:
+        n = round((y - VS[1] + 92) / 18.4); e = 1 if x > VS[0] else -1
+        if (n, e) in ((2, 1), (4, -1), (5, 1), (7, -1), (7, 1)): q.update(broken=(0.30, 0.52, 0.16, 0.62, 0.22)[(n + (e > 0)) % 5], height=23, fall=[e * V.uniform(.8, 1), V.uniform(-.5, .5)])
+for k in range(26):
+    e = V.choice((-1, 1)); G.put("rocks", [VS[0] + e * V.uniform(14, 40), VS[1] + V.uniform(-80, 50), HZ + V.uniform(-0.2, 0.7), V.uniform(0.5, 1.6), 0.45])
+# those who came before: one of its own kind, long ago, and a great many people
+BONE = [0.80, 0.73, 0.60]
+bx, by = VS[0] - 27, VS[1] - 34
+spine = [{"points": [[bx + 1.5 * math.sin(t * .09), by + t, HZ + 1.0 + 1.3 * math.cos(t * .075), .55 * (1 - abs(t) / 34)] for t in range(-22, 23, 2)], "blend": .35}]
+for t in range(-20, 21, 2): spine.append({"points": [[bx + 1.5 * math.sin(t * .09), by + t, HZ + 1.2 + 1.3 * math.cos(t * .075), .42], [bx + 1.5 * math.sin(t * .09), by + t - .6, HZ + 2.9 + 1.3 * math.cos(t * .075), .10]], "flat": .5, "flat_axis": [1, 0, 0], "blend": .25})
+for t in range(-12, 15, 3):
+    for e in (-1, 1):
+        k = 1 - abs(t - 1) / 22; x0, z0 = bx + 1.5 * math.sin(t * .09), HZ + 1.0 + 1.3 * math.cos(t * .075); h = (8.5 if e > 0 else 6.5) * k * V.uniform(.75, 1.05)
+        spine.append({"points": [[x0, by + t, z0, .34], [x0 + e * 2.6 * k, by + t - .5, z0 + h * .45, .32], [x0 + e * 4.2 * k, by + t - 1.3, z0 + h * .82, .25], [x0 + e * 3.7 * k, by + t - 2.2, z0 + h, .09]], "blend": .3})
+F.d.setdefault("sculpts", []).append({"what": "one of its own kind", "color": BONE, "step": .15, "parts": spine})
+for k in range(34):
+    a = V.uniform(0, 6.283); r = V.uniform(20, 42); x, y = NEST[0] + math.cos(a) * r, NEST[1] - 12 + math.sin(a) * r
+    if abs(x - VS[0]) < 44 and y < VS[1] + 56: F.d.setdefault("remains", []).append([round(x, 2), round(y, 2), HZ + 3.0])
+for e in (-1, 1):
+    for y in (VS[1] - 88, VS[1] + 60): G.put("braziers", [VS[0] + e * 20, y, HZ + 1, *EMBER])
 zt = G.dais(VS[0], VS[1] + 78, HZ, 50, 30, 5, "the Last Door's steps")
-for e in (-1, 1): G.put("pillars", {"at": [VS[0] + e * 12, VS[1] + 90, zt], "radius": 2.6, "height": 26}); G.put("glows", [VS[0] + e * 16, VS[1] + 84, zt + 8, *GLASS, 700, 60, 0])
-for k in range(4): G.roof_light(VS[0], VS[1] - 70 + k * 46, HZ + 30, EMBER if k % 2 else GOLD, 1300, 110)
+for e in (-1, 1): G.put("pillars", {"at": [VS[0] + e * 12, VS[1] + 90, zt], "radius": 2.6, "height": 26}); G.put("glows", [VS[0] + e * 16, VS[1] + 84, zt + 8, *GLASS, 260, 42, 0])
+G.put("glows", [NEST[0], NEST[1], HZ + 7, 1.0, 0.42, 0.10, 500, 45, 0])      # what comes off it while it sleeps
+G.put("glows", [VS[0] - 8, VS[1] - 62, HZ + 24, 0.45, 0.55, 0.95, 260, 60, 0])      # a little cold light down a crack in the vault
 G.dig(BT[0] - 3, BT[1] - 74, FL, BT[0] + 3, BT[1] - 40, FL + 8, "the sand dug back from the temple steps", 0.4)
 G.d["rocks"] = [q for q in G.d["rocks"] if not (abs(q[0] - BT[0]) < q[3] + 2 and BT[1] - 76 < q[1] < BT[1] - 40)]
 G.guardian(VS[0], VS[1] + 30, HZ, 46, "the Sun Under the Sand, a Primal Dragon: the Ember Sun is one scale it shed", "reptiles", "the Vault of the Sun, before the Last Door")
