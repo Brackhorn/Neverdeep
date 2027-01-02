@@ -46,9 +46,9 @@
   {"name": "Gallowmere Back Lane", "points": [[-9801.0, 5934.0], [-10134, 5888], [-10459, 5800]], "width": 12, "kind": "dirt"},
   {"name": "Soot Hollow Cross", "points": [[9894.0, -11001.0], [10047, -10838], [10190, -10666], [10198, -10443], [10323, -10257]], "width": 12, "kind": "dirt"},
   {"name": "Soot Hollow Back Lane", "points": [[9822.0, -10764.0], [10006, -10513], [10158, -10240]], "width": 12, "kind": "dirt"},
-  {"name": "Cinderhut Cross", "points": [[12834.0, 2543.0], [12613, 2514], [12390, 2534], [12167, 2554], [11949, 2601]], "width": 12, "kind": "dirt"},
-  {"name": "Cinderhut Track", "points": [[12425.0, 2914.0], [12409, 2741], [12390, 2534], [12370, 2311], [12393, 2089]], "width": 12, "kind": "dirt"},
-  {"name": "Cinderhut Back Lane", "points": [[12674.0, 2232.0], [12368, 2296], [12057, 2321]], "width": 12, "kind": "dirt"}
+  {"name": "Cinderhut Cross", "points": [[12830, 2760], [12613, 2655], [12390, 2595], [12167, 2554], [11949, 2601]], "width": 12, "kind": "dirt"},
+  {"name": "Cinderhut Track", "points": [[12425, 3014], [12409, 2741], [12390, 2595]], "width": 12, "kind": "dirt"},
+  {"name": "Cinderhut Back Lane", "points": [[12710, 2870], [12412, 2825], [12070, 2790]], "width": 12, "kind": "dirt"}
  ],
  "towns": [
   {"name": "Nyxmoor", "at": [2600, 3100], "kind": "capital", "radius": 2000, "walls": true, "rings": 5, "seed": 41, "crown": 520, "lean": [-250, 200], "order": "nyx", "markets": [{"at": [2600, 1184], "size": [212, 100]}]},

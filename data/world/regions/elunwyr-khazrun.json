@@ -36,8 +36,8 @@
   {"name": "the West Mine Track", "points": [[-785.0, 4302.5], [-2600, 4000], [-4600, 5200]], "width": 10, "kind": "paved"},
   {"name": "the East Mine Track", "points": [[1000.0, 1600.0], [3600, 600], [5400, 1400]], "width": 10, "kind": "dirt"},
   {"name": "Hammerford Cross", "points": [[-1484.0, -7254.0], [-1436, -7062], [-1410, -6866], [-1384, -6670], [-1367, -6473]], "width": 12, "kind": "dirt"},
-  {"name": "Hammerford Track", "points": [[1402.0, -7246.0], [-1228, -6891], [-1410, -6866], [-1606, -6840], [-1797, -6787]], "width": 12, "kind": "dirt"},
-  {"name": "Hammerford Back Lane", "points": [[-1651.0, -7112.0], [-1620, -6838], [-1623, -6562]], "width": 12, "kind": "dirt"},
+  {"name": "Hammerford Track", "points": [[-1228, -6891], [-1410, -6866], [-1605, -6840]], "width": 12, "kind": "dirt"},
+  {"name": "Hammerford Back Lane", "points": [[-1520, -7130], [-1605, -6840], [-1623, -6562]], "width": 12, "kind": "dirt"},
   {"name": "Coalbrook Cross", "points": [[1583.0, -12689.0], [1603, -12877], [1590, -13066], [1577, -13255], [1533, -13439]], "width": 12, "kind": "dirt"},
   {"name": "Coalbrook Track", "points": [[1289.0, -13046.0], [1414, -13054], [1590, -13066], [1779, -13079], [1967, -13064]], "width": 12, "kind": "dirt"},
   {"name": "Coalbrook Back Lane", "points": [[1447.0, -12795.0], [1388, -13052], [1362, -13315]], "width": 12, "kind": "dirt"}
