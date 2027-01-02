@@ -279,14 +279,16 @@ for k in range(34):
     a = V.uniform(0, 6.283); r = V.uniform(20, 42); x, y = NEST[0] + math.cos(a) * r, NEST[1] - 12 + math.sin(a) * r
     if abs(x - VS[0]) < 44 and y < VS[1] + 56: F.d.setdefault("remains", []).append([round(x, 2), round(y, 2), HZ + 3.0])
 for e in (-1, 1):
-    for y in (VS[1] - 88, VS[1] + 60): G.put("braziers", [VS[0] + e * 20, y, HZ + 1, *EMBER])
+    for y in (VS[1] - 88, VS[1] + 60): G.put("braziers", [VS[0] + e * 20, y, HZ + 1, 0.35, 0.62, 1.0])
 zt = G.dais(VS[0], VS[1] + 78, HZ, 50, 30, 5, "the Last Door's steps")
 for e in (-1, 1): G.put("pillars", {"at": [VS[0] + e * 12, VS[1] + 90, zt], "radius": 2.6, "height": 26}); G.put("glows", [VS[0] + e * 16, VS[1] + 84, zt + 8, *GLASS, 260, 42, 0])
-G.put("glows", [NEST[0], NEST[1], HZ + 7, 1.0, 0.42, 0.10, 500, 45, 0])      # what comes off it while it sleeps
 G.put("glows", [VS[0] - 8, VS[1] - 62, HZ + 40, 0.45, 0.55, 0.95, 260, 60, 0])      # a little cold light down a crack in the vault
 G.dig(BT[0] - 3, BT[1] - 74, FL, BT[0] + 3, BT[1] - 40, FL + 8, "the sand dug back from the temple steps", 0.4)
 G.d["rocks"] = [q for q in G.d["rocks"] if not (abs(q[0] - BT[0]) < q[3] + 2 and BT[1] - 76 < q[1] < BT[1] - 40)]
-G.guardian(VS[0], VS[1] + 30, HZ, 46, "the Sun Under the Sand, a Primal Dragon: the Ember Sun is one scale it shed", "reptiles", "the Vault of the Sun, before the Last Door")
+G.guardian(VS[0], VS[1] + 30, HZ, 46, "the Bone Dragon: what lay under the sand, in pieces, all over the floor", "undead", "the Vault of the Sun, before the Last Door")
+# It lies about the whole floor in pieces till somebody comes near its skull (the hall itself has nobody else in it: no guardian among
+# the spawns, and none of the vault's packs).
+F.d["sleeper"] = {"form": "Bone Dragon", "feet": 200, "at": [108.0, 760.0, -893.0], "facing": 46, "skull": [113.5, 717.0, -888.0], "jaw": [108.9, 715.0, -888.0], "lies": [{"at": [44.0, -702.0, -846.0], "spread": 9.0, "bones": ["bone-LeftFoot", "bone-LeftHock"]}, {"at": [30.0, -262.0, -838.0], "spread": 8.4, "along": 90, "bones": ["spine-24", "spine-25", "spine-26", "spine-27", "spine-28", "spine-29", "spine-30"]}, {"at": [30.0, -150.0, -838.0], "spread": 20.0, "bones": ["bone-LeftThigh", "bone-RightThigh", "bone-LeftShin"]}, {"at": [-20.0, 20.0, -838.0], "spread": 22.0, "bones": ["bone-RightShin", "bone-RightHock", "bone-RightFoot"]}, {"at": [-69.0, 74.0, -838.0], "spread": 14.0, "bones": ["bone-LeftHand", "bone-RightHand", "bone-LeftWrist", "bone-RightWrist", "bone-LeftArmLower", "bone-RightArmLower"]}, {"at": [120.0, 600.0, -892.0], "spread": 9.0, "bones": ["spine-0", "spine-10", "spine-11", "spine-12"]}, {"at": [108.0, 664.0, -889.0], "spread": 15.0, "bones": ["spine-13", "spine-14", "spine-15", "spine-16", "spine-17", "spine-18", "spine-19", "spine-20"]}, {"at": [110.0, 735.0, -888.0], "spread": 21.0, "bones": ["bone-", "spine-"]}]}
 G.gate(VS[0], VS[1] + 86, zt, "the Sandglass Way", "neverdeep-floor-15", facing=90, opened_by=("the Hourglass's turning-wheel, in its upper bulb: set the sand running and the Last Door remembers which way is out", (-112, 520, FL + 44)), what="the Last Door, the Neverdeep's way under the sea")
 G.fill(SW[0] - 10, SW[1] - 10, HZ - 12, SW[0] + 10, SW[1] + 10, HZ, "the Sunken Well's floor")
 G.way([(SW[0], SW[1] + 6, HZ), (118, 590, HZ), (112, 624, HZ)], "the well-bottom's low door", cut=True, width=4, hgt=5, lamps=GOLD, gap=14)
