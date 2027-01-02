@@ -243,7 +243,7 @@ HZ = FL - 44
 # ---- the Vault of the Sun (under the well, north): the Neverdeep's last hall, its last guardian and its last door
 G.district("the Vault of the Sun", "a vaulted hall 620 ft long under the desert, floored with sand, its far wall a door as tall as a house", "gold, from the thing asleep in it", "the Last Door", (110, 730, HZ, 80, "the Vault of the Sun"), ("reptiles", "elementals"))
 VS = (110, 715)
-G.vaulted(VS[0], VS[1], HZ, 96, 190, 40, "the Vault of the Sun", along="y", bay=19, lamps=None)
+G.vaulted(VS[0], VS[1], HZ, 96, 190, 64, "the Vault of the Sun", along="y", bay=19, lamps=None)
 # it isn't kept any more: the sand has come in, a few fires still burn by the door, and the only other light is its own
 F.d["sand"] = [0.92, 0.84, 0.74]
 F.d.setdefault("sanded", []).append([VS[0] - 48, VS[1] - 95, VS[0] + 48, VS[1] + 62, HZ, 6.5])
@@ -283,7 +283,7 @@ for e in (-1, 1):
 zt = G.dais(VS[0], VS[1] + 78, HZ, 50, 30, 5, "the Last Door's steps")
 for e in (-1, 1): G.put("pillars", {"at": [VS[0] + e * 12, VS[1] + 90, zt], "radius": 2.6, "height": 26}); G.put("glows", [VS[0] + e * 16, VS[1] + 84, zt + 8, *GLASS, 260, 42, 0])
 G.put("glows", [NEST[0], NEST[1], HZ + 7, 1.0, 0.42, 0.10, 500, 45, 0])      # what comes off it while it sleeps
-G.put("glows", [VS[0] - 8, VS[1] - 62, HZ + 24, 0.45, 0.55, 0.95, 260, 60, 0])      # a little cold light down a crack in the vault
+G.put("glows", [VS[0] - 8, VS[1] - 62, HZ + 40, 0.45, 0.55, 0.95, 260, 60, 0])      # a little cold light down a crack in the vault
 G.dig(BT[0] - 3, BT[1] - 74, FL, BT[0] + 3, BT[1] - 40, FL + 8, "the sand dug back from the temple steps", 0.4)
 G.d["rocks"] = [q for q in G.d["rocks"] if not (abs(q[0] - BT[0]) < q[3] + 2 and BT[1] - 76 < q[1] < BT[1] - 40)]
 G.guardian(VS[0], VS[1] + 30, HZ, 46, "the Sun Under the Sand, a Primal Dragon: the Ember Sun is one scale it shed", "reptiles", "the Vault of the Sun, before the Last Door")
